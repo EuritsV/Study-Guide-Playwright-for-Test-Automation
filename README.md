@@ -53,6 +53,24 @@ test("should look up the order", async ({ page }) => {
 
 **Why?** Playwright uses Promises internally to handle browser operations, which are asynchronous by nature.
 
+### What is a Promise? (a simple explanation)
+
+Imagine ordering a coffee at the counter. The barista doesn't stand there waiting — they hand you a **ticket** and go serve other people. That ticket is a **promise**: the coffee isn't ready yet, but it will be. A promise ends one of two ways: **fulfilled** (the coffee is ready) or **rejected** (they ran out of milk — an error).
+
+A `Promise` in code is exactly that: it represents a result that **doesn't exist yet** but is on its way. Since almost everything the browser does (loading, clicking, filling, waiting for text) **takes time**, Playwright uses Promises to represent those operations.
+
+#### Why `async` on the function?
+
+Marking a function `async` says "this function will have to wait for things." You can only use `await` inside an `async` function.
+
+#### Why `await` on actions?
+
+`await` means "wait here before moving on." Without it, the code races ahead to the next line while the click is still happening — and tries to interact with elements that aren't ready yet. The test becomes **flaky**.
+
+#### Why `await` on assertions?
+
+Playwright's assertions retry repeatedly for a few seconds until the condition is met (*auto-wait*) — they're asynchronous too. Without `await`, the check **never actually runs** and the test **passes even if the app is broken** (a false positive). So: `await` on **every** assertion.
+
 ---
 
 ## 3. Page and Context
@@ -370,7 +388,6 @@ If the person changes clothes, you can still find them by name. If they change r
 
 ---------------------------------------------------------------------------Portuguese version----------------------------------------------------------
 
-
 # 🎭 Guia de Estudo: Playwright para Automação de Testes
 
 > Documento organizado para estudo e partilha.
@@ -425,6 +442,24 @@ test("deve procurar encomenda", async ({ page }) => {
 ```
 
 **Porquê?** O Playwright usa Promises internamente para lidar com operações de navegador, que são assíncronas por natureza.
+
+### O que é uma Promise? (explicação simples)
+
+Imagine que pede um café ao balcão. O empregado não fica parado à espera — dá-lhe um **talão** e vai atender outras pessoas. Esse talão é uma **promessa**: o café ainda não está pronto, mas vai estar. A promessa termina de duas formas: **cumprida** (o café ficou pronto) ou **rejeitada** (acabou o leite — deu erro).
+
+Uma `Promise` em código é exatamente isso: representa um resultado que **ainda não existe**, mas que vai chegar. Como quase tudo o que o navegador faz (carregar, clicar, preencher, esperar por um texto) **demora tempo**, o Playwright usa Promises para representar essas operações.
+
+#### Porquê `async` na função?
+
+Pôr `async` é dizer "esta função vai ter de esperar por coisas". Só dentro de uma função `async` é permitido usar `await`.
+
+#### Porquê `await` nas ações?
+
+`await` significa "espera aqui antes de avançares". Sem ele, o código segue para a linha seguinte enquanto o clique ainda está a acontecer — e tenta interagir com elementos que ainda não estão prontos. O teste fica **instável**.
+
+#### Porquê `await` nas asserções?
+
+As asserções do Playwright tentam repetidamente, durante alguns segundos, até a condição se cumprir (*auto-wait*) — também são assíncronas. Sem `await`, a verificação **nunca chega a ser feita** e o teste **passa mesmo que a aplicação esteja errada** (falso positivo). Por isso: `await` em **todas** as asserções.
 
 ---
 
