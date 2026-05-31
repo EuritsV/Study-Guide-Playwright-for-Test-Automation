@@ -199,26 +199,6 @@ await expect(page).toHaveScreenshot('order-confirmed.png', {
 });
 ```
 
-### "Updating the YAML": what does it mean?
-
-It means regenerating the expected structure when you make an intentional change to the interface:
-
-```bash
-# 1. The test fails, showing the diff
-npx playwright test
-
-# 2. You check whether the change was planned
-# Expected: - heading "Success"
-# Received: - heading "Order Received"  ← Intentional change?
-
-# 3. If YES, update the snapshot
-npx playwright test -u
-```
-
-> ⚠️ **Careful:** only update if the change was planned. Never update to "fix" a test that failed because of a real bug.
-
----
-
 ## 7. Trace Viewer: Debugging Guide
 
 ### 🔧 How to use it
@@ -587,22 +567,6 @@ await expect(page.locator('#resultado')).toMatchAriaSnapshot(`
 await expect(page).toHaveScreenshot('encomenda-confirmada.png', {
   maxDiffPixels: 100 // tolerância para pequenas variações
 });
-```
-
-### "Atualizar o YAML": o que significa?
-
-Significa regenerar a estrutura esperada quando se faz uma mudança intencional na interface:
-
-```bash
-# 1. O teste falha, a mostrar o diff
-npx playwright test
-
-# 2. Verifica-se se a mudança era planeada
-# Expected: - heading "Sucesso"
-# Received: - heading "Encomenda Recebida"  ← Mudança intencional?
-
-# 3. Se SIM, atualiza-se o snapshot
-npx playwright test -u
 ```
 
 > ⚠️ **Cuidado:** só atualize se a mudança foi planeada. Nunca atualize para "corrigir" um teste que falhou por um bug real.
